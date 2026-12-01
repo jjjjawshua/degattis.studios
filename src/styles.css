@@ -3,16 +3,14 @@
   /* Echo palette: warm off-white paper, near-black ink, cobalt for links and actions, pink as the soft highlight */
   --paper:#eeeeea; --paper-2:#f6f6f3; --ink:#1b1d24; --ink-2:#62656f; --rule:rgba(27,29,36,.13);
   --accent:#3a57d6; --vermilion:#f08fcf; --white:#ffffff; --graphite:#23252c;
-  --f-display:"Doto","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-body:"Doto","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-mono:"Doto","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-sign:"Doto","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* one plain grotesk everywhere; Doto only in the logo's "studios" */
+  --f-display:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-body:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-mono:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-sign:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-/* dot-matrix type: square dots everywhere */
-/* (the font shorthand resets variation settings, so this has to win everywhere) */
-*,*::before,*::after{font-variation-settings:"ROND" 0,"wght" 820!important}
 /* base reset: the artifact host used to add this; the standalone site needs it itself */
 html,body{margin:0}
 img{max-width:100%}
@@ -350,83 +348,109 @@ select{font:500 15px/1.2 var(--f-body);padding:10px 12px;border:1px solid var(--
 .csend:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:600px){ .contact{padding-block:28px 48px} .cform input,.cform select,.cform textarea{font-size:16px;padding:14px 16px} .csend{width:100%} }
 
-/* ---------- side column layout (Stüssy-style): nav, links, newsletter, clock, chrome mark ---------- */
-:root{--sideW:clamp(220px,16vw,260px)}
-body{padding-left:var(--sideW)}
-.side{position:fixed;left:0;top:0;bottom:0;width:var(--sideW);z-index:30;display:flex;flex-direction:column;padding:22px 22px calc(env(safe-area-inset-bottom,0px) + 18px) max(22px,env(safe-area-inset-left,0px));background:var(--paper);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.side::-webkit-scrollbar{display:none}
-.shead-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.side .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 17px/1.05 var(--f-display)}
-.side .logo .kmk{width:30px;height:30px}
-.menuBtn{all:unset;display:none;cursor:pointer;font:500 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:9px 4px}
+/* ---------- uvu-style minimal layer: thin top bar, small caps type, gapless shop ---------- */
+:root{--barH:44px}
+body{font-size:15px}
+h1{font:500 clamp(22px,2.4vw,32px)/1.1 var(--f-display);letter-spacing:-.01em}
+h2{font:500 clamp(18px,1.8vw,24px)/1.15 var(--f-display);letter-spacing:-.005em}
+.mono{font-weight:400;font-size:12px;letter-spacing:.02em}
+.about-lead{font-weight:500;font-size:clamp(22px,2.6vw,34px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.side{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--barH) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:var(--paper);color:var(--ink);transition:background .25s,color .25s}
+.snav a,.menuBtn,.tacct,.side .cartBtn{font:400 12px/1 var(--f-body);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;color:inherit}
+.snav{display:flex;gap:28px;grid-column:1}
+.snav a:hover,.tacct:hover,.side .cartBtn:hover{opacity:.6}
+.snav a[aria-current],.tacct[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.menuBtn{all:unset;display:none;cursor:pointer;grid-column:1;justify-self:start;padding:10px 0}
 .menuBtn:focus-visible{outline:2px solid var(--accent)}
-.sbody{display:flex;flex-direction:column;flex:1;min-height:0}
-.snav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:40px}
-.snav a{font:500 13px/1.25 var(--f-body);text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
-.snav a:hover{color:var(--accent)}
-.snav a[aria-current]{color:var(--accent)}
-.snav a.soon{opacity:.45}
-.sdash{line-height:1;margin:4px 0 2px}
-.side .fnl{display:flex;flex-direction:column;align-items:stretch;margin-top:32px}
-.side .fh{margin:0 0 10px;font:500 13px/1 var(--f-body);letter-spacing:.03em;text-transform:uppercase}
-.side .fnl input[type=email]{max-width:none;padding:10px 12px;font:500 14px/1 var(--f-body);letter-spacing:0}
-.side .fagree{margin-top:10px;font:500 12px/1.2 var(--f-body);letter-spacing:0;gap:10px}
-.side .fagree input{width:20px;height:20px}
-.side .fagree input:checked::after{width:5px;height:10px;border-width:0 2px 2px 0}
-.side #fnlGo{margin-top:10px;padding:11px 14px;text-align:center;font:500 13px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
-.side .ftime{display:flex;flex-wrap:wrap;gap:4px 12px}
-.side .ftime>*{white-space:nowrap}
-.side .ftime .mono{color:var(--accent);font-variant-numeric:tabular-nums;font-size:12px}
-.side .spinlogo{width:min(150px,100%);aspect-ratio:1/1}
-.side .copy{margin:0;font:500 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.03em}
-.topbar{position:fixed;top:0;right:0;z-index:40;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 0}
-.topbar .cartBtn{text-transform:uppercase;font-size:13px;letter-spacing:.03em}
-.topbar .minicart{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 6px)}
+.side .logo{grid-column:2;display:inline-flex;font-size:17px;text-transform:none;letter-spacing:0}
+.logo .wm{display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1;text-transform:lowercase}
+.topbar{grid-column:3;justify-self:end;position:relative;display:flex;align-items:center;gap:24px}
+.topbar .cartBtn{padding:10px 0;background:none!important}
+.topbar .minicart{right:0;top:calc(100% + 4px);color:var(--ink)}
+body.onhero .side{background:transparent;color:#fff}
+body.onhero .side .w1,body.onhero .side .w2{color:#fff}
+main.wrap{padding-top:var(--barH)}
+.media{top:calc(var(--barH) + 16px)}
+.pside{top:calc(var(--barH) + 16px)}
+
+/* wordmark: "degattis" solid, "studios" in round dots */
+.w1{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+.w2{font-family:"Doto","Inter Tight",sans-serif;font-weight:900;letter-spacing:-.02em;margin-left:.28em;font-variation-settings:"ROND" 100,"wght" 900}
+
+/* home: artwork full screen, a two-line caption and the email field at the bottom centre */
 .hero{height:100vh;height:100svh}
-.hero .over .wrap{padding-top:clamp(56px,5vw,64px)}
-main.wrap{padding-top:56px}
-.media{top:24px}
-.pside{top:56px}
+.hero .over{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 44px);color:#fff;text-align:center;text-shadow:0 1px 10px rgba(27,29,36,.25)}
+.hcap p{margin:0 auto;font:400 12px/1.45 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.hero .fnl{pointer-events:auto;display:flex;width:min(356px,100%);border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .fnl input{flex:1;min-width:0;border:0;background:none;color:#fff;padding:11px 14px;font:400 12px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.hero .fnl input::placeholder{color:rgba(255,255,255,.8)}
+.hero .fnl input:focus-visible{outline:none}
+.hero .fnl:focus-within{border-color:#fff}
+.hero #fnlGo{all:unset;cursor:pointer;padding:11px 14px;font:500 12px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.hero #fnlGo:hover{opacity:.7}
+.hero #fnlGo:focus-visible{outline:1px solid #fff;outline-offset:-3px}
+.fnote{pointer-events:auto;margin:0;font:400 11px/1.3 var(--f-body);letter-spacing:.02em;opacity:.85}
+.fnote a{color:inherit}
 
-/* phones and small tablets: the side column folds into a top bar with a Menu toggle */
-@media (max-width:900px){
-  body{padding-left:0}
-  .side{position:sticky;top:0;bottom:auto;width:auto;height:auto;max-height:100svh;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule)}
-  .shead-row{padding-right:84px}
-  .menuBtn{display:inline-block}
-  .sbody{display:none;padding-bottom:12px}
-  .side.open{position:fixed;inset:0;max-height:none;border-bottom:0}
-  .side.open .sbody{display:flex}
-  .snav{margin-top:28px;gap:10px}
-  .snav a{font-size:16px}
-  .topbar{position:absolute;padding-top:12px}
-  .side.open ~ .topbar{position:fixed}
-  .hero{height:calc(100svh - 55px)}
-  .hero .over .wrap{padding-top:clamp(16px,2.6vw,32px)}
-  main.wrap{padding-top:24px}
-  .pside{top:72px}
+/* shop: small left-aligned filter, then a gapless grid (name left, price right, finish below) */
+#shopSec{padding-top:0}
+.gallery{padding-block:24px 0}
+main.wrap:has(#shopSec){max-width:none;padding-left:0;padding-right:0}
+.catnav{justify-content:flex-start;gap:6px 24px;margin:0 0 16px;padding-inline:max(20px,env(safe-area-inset-left,0px)) 20px}
+.catnav button{font:400 12px/1 var(--f-body);letter-spacing:.02em;padding:6px 0;border-bottom-width:1px}
+.catnav button[aria-pressed=true]{border-bottom-color:var(--ink)}
+.ggrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.gimg{aspect-ratio:1/1.05;background:#f4f4f2}
+.ginfo{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 14px 30px}
+.gname{font:400 12px/1.3 var(--f-body);letter-spacing:.02em}
+.gprice{font:400 12px/1.3 var(--f-body);color:var(--ink);grid-row:1;grid-column:2}
+.gfin{grid-column:1/-1;font:400 12px/1.3 var(--f-body);color:var(--ink-2)}
+.gfin:empty{display:none}
+@media (max-width:1100px){ .ggrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:700px){ .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))} .ginfo{padding:10px 10px 24px} }
+
+/* footer: four small columns on a rule */
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:96px;padding:20px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(20px,env(safe-area-inset-left,0px));border-top:1px solid var(--rule);font:400 12px/1.6 var(--f-body);letter-spacing:.02em;text-transform:uppercase}
+body.onhero .foot{margin-top:0}
+.fcol{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.fcol a{text-decoration:none}
+.fcol a:hover{opacity:.6}
+.fcol a.soon{opacity:.45}
+.ftime{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.fend{align-items:flex-end;justify-content:space-between;gap:16px}
+.foot .spinlogo{width:72px;aspect-ratio:1/1}
+.foot .copy{margin:0;color:var(--ink-2)}
+
+/* phones: Menu on the left opens the page list under the bar */
+@media (max-width:760px){
+  .side{gap:8px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .menuBtn{display:block}
+  .snav{display:none;position:fixed;left:0;right:0;top:calc(var(--barH) + env(safe-area-inset-top,0px));bottom:0;flex-direction:column;gap:14px;padding:24px 16px;background:var(--paper);color:var(--ink)}
+  .snav a{font-size:15px}
+  .side.open{background:var(--paper)!important;color:var(--ink)!important}
+  .side.open .w1,.side.open .w2{color:var(--ink)!important}
+  .side.open .snav{display:flex}
+  .side .logo{font-size:15px}
+  .tacct{display:none}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
 }
-
-/* ---------- wordmark: "degattis" solid, "studios" in round dots ---------- */
-.w1{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.06em;font-variation-settings:"wght" 800!important}
-.w2{font-family:"Doto","Inter Tight",sans-serif;font-weight:900;letter-spacing:-.04em;margin-left:.08em;font-variation-settings:"ROND" 100,"wght" 900!important}
-.side .logo{font-size:19px;gap:8px}
-.side .logo .wm{display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1}
-/* ---------- hero title: white type over the frosted field (Echo Sonata) ---------- */
-.htitle{margin:0;color:rgba(255,255,255,.94);font-size:clamp(64px,10.5vw,180px);line-height:.88;text-transform:lowercase;pointer-events:none}
-.htitle span{display:block}
-.htitle .w2{margin-left:0}
-.hero .over .wrap{justify-content:flex-start;gap:clamp(20px,3vw,40px)}
-.hero .over .row{margin-top:auto}
-.side .logo .w2{margin-left:.3em}
-/* hero title legibility: a soft ink halo lifts the white off the pale field, and the letters breathe a little */
-.htitle{text-shadow:0 1px 2px rgba(27,29,36,.22),0 4px 30px rgba(27,29,36,.16)}
-.htitle .w1{letter-spacing:-.035em}
-.htitle .w2{letter-spacing:.015em;margin-top:.04em;font-variation-settings:"ROND" 100,"wght" 900!important}
-/* side column: more air from the newsletter down */
-.side .fnl{margin-top:44px}
-.side .fh{margin-bottom:14px}
-.side .fagree{margin-top:14px}
-.side #fnlGo{margin-top:14px}
-.sfootline{padding-top:40px;gap:20px}
-.side .ftime{gap:6px 14px}
+.side .logo{text-decoration:none}
+.menuBtn{font:400 12px/1 var(--f-body);letter-spacing:.02em;text-transform:uppercase}
+/* a soft ink wash top and bottom so the white bar and caption read on the pale artwork */
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(27,29,36,.32),rgba(27,29,36,0) 18%,rgba(27,29,36,0) 62%,rgba(27,29,36,.42))}
+.hero .over{z-index:1}
+/* cart dropdown and cart page in the same small type */
+.mrow b,.ctable .pn a{font:400 12px/1.3 var(--f-body);letter-spacing:.02em;text-transform:uppercase}
+.mrow span,.msub,.minicart .edit{font-size:12px;letter-spacing:.02em}
+.msub{text-transform:uppercase}
+.checkout{padding:16px 20px;font:500 12px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.carttitle{font:500 clamp(22px,2.4vw,32px)/1.1 var(--f-display);letter-spacing:-.01em}
+.ctable th{font:400 12px/1 var(--f-body);letter-spacing:.02em;text-transform:uppercase}
+/* logo: dead centre of the bar, a touch bigger */
+.side{position:fixed}
+.side .logo{grid-column:auto;grid-row:auto;position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + var(--barH)/2);transform:translate(-50%,-50%);font-size:23px}
+.side .logo .w2{letter-spacing:-.02em;margin-right:-.02em}
+@media (max-width:760px){ .side .logo{font-size:18px} }

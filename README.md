@@ -17,8 +17,8 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 
 | Page | Hash | What it does |
 | --- | --- | --- |
-| Home | `#` | "degattis studios" in white over the frosted Echo-palette artwork fills the screen |
-| Shop | `#shop`, `#shop-<category>` | 30 objects in a gallery by category; hover a tile for a second angle; side links open it filtered |
+| Home | `#` | The frosted Echo-palette artwork fills the screen, with a two-line caption and the newsletter field at the bottom |
+| Shop | `#shop`, `#shop-<category>` | 30 objects in a gapless four-across grid (name, price, finish); hover a tile for a second angle; footer links open it filtered |
 | Product | `#product-<id>` | Name, price, finish, size, add to cart and details; renders or live 3D, close-ups on scroll |
 | Journal | `#journal`, `#post-<id>` | Posts with generative covers |
 | About | `#about` | Who the studio is |
@@ -26,7 +26,7 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 | Cart | `#cart` | Cart page; the header Cart (n) opens a dropdown |
 | Terms, Account | `#terms`, `#account` | Draft terms; account placeholder until checkout |
 
-Every page has a side column (Stüssy-style): the logo, shop categories, Journal/About/Contact, Instagram/Spotify/Terms/Account, a mailing-list form, the live New York time (ET) and date, and the turning chrome mark. The cart stays top right. On phones the column folds behind a Menu button. Type is set in Doto, a square-dot font.
+Every page has a thin top bar (uvu-style): Shop, Journal, About and Contact on the left, the logo in the middle, Account and Cart on the right; on phones the pages fold behind a Menu button. The footer holds the shop categories, Instagram/Spotify/Terms/Contact, the live New York time (ET) and date, and the turning chrome mark. Type is Inter Tight at 12px in capitals; Doto is kept only for "studios" in the logo.
 
 Two studio tools ship as standalone pages in `public/tools/`: the visual direction board and the Radio cover generator.
 
