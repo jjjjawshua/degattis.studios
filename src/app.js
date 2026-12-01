@@ -93,7 +93,7 @@ import { Covers } from './covers.js';
   function card(p){
     var d = document.createElement('div'); d.className = 'gcard'; d.dataset.id = p.id;
     d.innerHTML = '<a class="gimg" href="#product-' + p.id + '" aria-label="' + esc(p.name + ', ' + money(p.price)) + '"><img class="snap a" alt="" hidden><img class="snap b" alt="" hidden></a>'
-      + '<div class="ginfo"><a class="gname" href="#product-' + p.id + '" tabindex="-1">' + esc(p.name) + '</a><button class="gadd" type="button" data-add="' + p.id + '" aria-label="Add ' + esc(p.name) + ' to cart">+</button><span class="gprice">' + money(p.price) + '</span></div>';
+      + '<div class="ginfo"><a class="gname" href="#product-' + p.id + '" tabindex="-1">' + esc(p.name) + '</a><span class="gprice">' + money(p.price) + '</span><span class="gfin">' + esc(p.finishes ? finishName(p.finishes[0]) + (p.finishes.length > 1 ? ' + ' + (p.finishes.length - 1) + ' more' : '') : '') + '</span></div>';
     return d;
   }
   // first a straight-on render, then a closer second angle that shows on hover
@@ -115,7 +115,6 @@ import { Covers } from './covers.js';
   function list(){ return PRODUCTS.filter(function(p){ return cat === 'all' || p.cat === cat; }); }
   function renderShop(){
     var L = list();
-    document.querySelectorAll('.snav [data-cat]').forEach(function(l){ if (l.dataset.cat === cat) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
     $('catChips').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.c === cat); });
     Viewer.unmount(); $('grid').innerHTML = ''; L.forEach(function(p){ $('grid').appendChild(card(p)); }); after(function(){ paintCards($('grid')); });
   }
@@ -126,8 +125,8 @@ import { Covers } from './covers.js';
   function paintPosts(root, L){ root.querySelectorAll('.pcard').forEach(function(c, i){ cover(c.querySelector('canvas'), L[i]); }); }
 
   // hero
-  var hc = $('heroCv'), hero = KS.create(hc, {palette:'echo', layout:'ring', count:9, seed:4, size:1.2, spread:1.1, cx:.6, cy:.5, spin:.00005});
-  var ptr = {x:.6, y:.5, s:0}, tgt = {x:.6, y:.5, s:0}, heroOn = true, last = 0;
+  var hc = $('heroCv'), hero = KS.create(hc, {palette:'echo', layout:'ring', count:9, seed:4, size:1.2, spread:1.1, cx:.5, cy:.5, spin:.00005});
+  var ptr = {x:.5, y:.5, s:0}, tgt = {x:.5, y:.5, s:0}, heroOn = true, last = 0;
   hc.addEventListener('pointermove', function(e){ var r = hc.getBoundingClientRect(); tgt.x = (e.clientX - r.left) / r.width; tgt.y = (e.clientY - r.top) / r.height; tgt.s = 1; });
   hc.addEventListener('pointerleave', function(){ tgt.s = 0; });
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ heroOn = es[0].isIntersecting; }).observe(hc);
@@ -288,10 +287,8 @@ import { Covers } from './covers.js';
   var fmtTime = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
   function tick(){ var n = new Date(); $('fDate').textContent = fmtDate.format(n).toUpperCase(); $('fDate').setAttribute('datetime', n.toISOString()); $('fTime').textContent = fmtTime.format(n) + ' ET'; }
   tick(); setInterval(tick, 1000);
-  // mailing list: the button wakes up once the terms box is ticked
-  $('fnlAgree').addEventListener('change', function(){ $('fnlGo').disabled = !this.checked; });
+  // mailing list (home hero)
   $('fnl').addEventListener('submit', function(e){ e.preventDefault(); var v = $('fnlEmail').value.trim();
-    if (!$('fnlAgree').checked) return;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast('Enter an email like name@example.com'); $('fnlEmail').focus(); return; }
     $('fnlEmail').value = ''; toast('Thanks. Sign-up isn\'t connected yet, so nothing was saved.'); });
 
@@ -307,7 +304,7 @@ import { Covers } from './covers.js';
     Viewer.unmount();
     document.querySelectorAll('[data-page]').forEach(function(el){ el.hidden = el.dataset.page !== next; });
     document.querySelectorAll('[data-nav]').forEach(function(a){ var on = a.dataset.nav === next || ((next === 'product' || next === 'shop') && a.dataset.nav === 'shop') || (next === 'post' && a.dataset.nav === 'journal'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (next !== 'shop') document.querySelectorAll('.snav [data-cat]').forEach(function(l){ l.removeAttribute('aria-current'); });
+    document.body.classList.toggle('onhero', next === 'home');
     var prev = page; prevPage = prev; page = next; closeMini();
     if (next === 'home') enterHome(); else if (next === 'shop') renderShop(); else if (next === 'product') enterProduct(arg); else if (next === 'journal') renderJournal(); else if (next === 'post') enterPost(arg); else if (next === 'cart') renderCartPage();
     window.scrollTo(0, 0);
