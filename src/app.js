@@ -321,7 +321,7 @@ import { Covers } from './covers.js';
   });
 
   /* ---------- footer: date and live New York time, newsletter ---------- */
-  var fmtDate = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', weekday:'short', day:'2-digit', month:'short', year:'numeric'});
+  var fmtDate = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', weekday:'long', day:'2-digit', month:'short', year:'numeric'});
   var fmtTime = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
   function tick(){ var n = new Date(); $('fDate').textContent = fmtDate.format(n).toUpperCase(); $('fDate').setAttribute('datetime', n.toISOString()); $('fTime').textContent = fmtTime.format(n) + ' ET'; }
   tick(); setInterval(tick, 1000);
