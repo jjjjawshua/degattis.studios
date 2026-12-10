@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { KramSpectral } from './spectral.js';
-import { CATS, FINISHES, PRODUCTS, product, POSTS, post, LINKS } from './data.js';
+import { CATS, FINISHES, PRODUCTS, product, POSTS, post, LINKS, CLOSED } from './data.js';
 import { Viewer } from './viewer.js';
 import { Covers } from './covers.js';
 
@@ -332,8 +332,11 @@ import { Covers } from './covers.js';
 
   /* ---------- router ---------- */
   var page = null, prevPage = null;
+  if (CLOSED) document.body.classList.add('closed');
   function route(){
     var h = (location.hash || '').slice(1), next = 'home', arg = null;
+    // closed: any page link lands on the home page instead
+    if (CLOSED && h){ history.replaceState(null, '', location.pathname + location.search); h = ''; }
     if (h.indexOf('product-') === 0){ next = 'product'; arg = h.slice(8); }
     else if (h.indexOf('post-') === 0){ next = 'post'; arg = h.slice(5); }
     else if (h.indexOf('shop-') === 0){ next = 'shop'; var c0 = h.slice(5); if (CATS.some(function(c){ return c[0] === c0; })) cat = c0; }
