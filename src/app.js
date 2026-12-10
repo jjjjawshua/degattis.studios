@@ -18,12 +18,6 @@ import { Covers } from './covers.js';
   function kmark(kind){ var word = '<span class="wm">degattis studios</span>'; return '<span class="lock" role="img" aria-label="degattis studios"><svg class="kmk" aria-hidden="true"><use href="#kmark"/></svg>' + word + '</span>'; }
   document.querySelectorAll('[data-kmark]').forEach(function(el){ el.innerHTML = kmark(el.dataset.kmark); });
   // hero fills the screen below the header, so the shop starts just out of frame
-  /* ---------- side column: on phones it folds away behind Menu ---------- */
-  function setMenu(open){ $('side').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').textContent = open ? 'Close' : 'Menu'; document.documentElement.style.overflow = open ? 'hidden' : ''; if (open) window.dispatchEvent(new Event('resize')); }
-  $('menuBtn').onclick = function(){ setMenu(!$('side').classList.contains('open')); };
-  $('sideBody').addEventListener('click', function(e){ if (e.target.closest('a[href^="#"]')) setMenu(false); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('side').classList.contains('open')){ setMenu(false); $('menuBtn').focus(); } });
-
   /* ---------- stills: spectral plates drawn when their page is visible ---------- */
   function paint(canvas, opts){ if (canvas.offsetParent === null) return; KS.still(canvas, opts, 1.5); }
   function plateHTML(extra){ return '<canvas aria-hidden="true"></canvas>' + (extra || ''); }
@@ -89,19 +83,26 @@ import { Covers } from './covers.js';
   $('miniEdit').onclick = function(){ closeMini(); };
   $('miniCheckout').onclick = function(){ $('miniNote').textContent = 'Checkout isn\'t connected yet, so nothing was charged.'; };
 
-  /* ---------- product card ---------- */
-  function card(p){
-    var d = document.createElement('div'); d.className = 'gcard'; d.dataset.id = p.id;
-    d.innerHTML = '<a class="gimg" href="#product-' + p.id + '" aria-label="' + esc(p.name + ', ' + money(p.price)) + '"><img class="snap a" alt="" hidden><img class="snap b" alt="" hidden></a>'
-      + '<div class="ginfo"><a class="gname" href="#product-' + p.id + '" tabindex="-1">' + esc(p.name) + '</a><span class="gprice">' + money(p.price) + '</span><span class="gfin">' + esc(p.finishes ? finishName(p.finishes[0]) + (p.finishes.length > 1 ? ' + ' + (p.finishes.length - 1) + ' more' : '') : '') + '</span></div>';
+  /* ---------- product tile (Index mosaic): [number] left, name right ---------- */
+  function card(p, ar){
+    var d = document.createElement('div'); d.className = 'gcard'; d.dataset.id = p.id; d.dataset.ar = ar;
+    var num = (p.code || '').replace(/\D/g, '').replace(/^0(?=\d\d)/, '');
+    d.innerHTML = '<a class="gimg" href="#product-' + p.id + '" style="aspect-ratio:1/' + ar + '" aria-label="' + esc(p.name + ', ' + money(p.price)) + '"><img class="snap a" alt="" hidden><img class="snap b" alt="" hidden></a>'
+      + '<div class="ginfo"><span class="gnum">[' + esc(num) + ']</span><a class="gname" href="#product-' + p.id + '" tabindex="-1">' + esc(p.name) + '</a></div>';
     return d;
   }
-  // first a straight-on render, then a closer second angle that shows on hover
+  // first a straight-on render, then a closer second angle that shows on hover; each sized to its tile's shape
   function paintCards(root){
     var cs = root.querySelectorAll('.gcard');
-    cs.forEach(function(c){ fillImg(c.querySelector('.a'), c.dataset.id, {w:640, h:800, dist:16.5}); });
-    cs.forEach(function(c){ fillImg(c.querySelector('.b'), c.dataset.id, {w:640, h:800, ay:1.3, ax:-.4, dist:16.5}); });
+    cs.forEach(function(c){ var h = Math.round(720 * c.dataset.ar); fillImg(c.querySelector('.a'), c.dataset.id, {w:720, h:h, dist:16.5}); });
+    cs.forEach(function(c){ var h = Math.round(720 * c.dataset.ar); fillImg(c.querySelector('.b'), c.dataset.id, {w:720, h:h, ay:1.3, ax:-.4, dist:16.5}); });
   }
+  // rows of three with mixed widths (flex share) and shapes (height ÷ width), cycling like a contact sheet
+  var ROWS = [
+    [[24, 1.29], [30, 1.29], [46, .72]],
+    [[29, 1.05], [43, .74], [28, 1.25]],
+    [[40, .8], [26, 1.3], [34, 1]]
+  ];
 
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-add]'); if (!b) return;
@@ -116,7 +117,13 @@ import { Covers } from './covers.js';
   function renderShop(){
     var L = list();
     $('catChips').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.c === cat); });
-    Viewer.unmount(); $('grid').innerHTML = ''; L.forEach(function(p){ $('grid').appendChild(card(p)); }); after(function(){ paintCards($('grid')); });
+    Viewer.unmount(); $('grid').innerHTML = '';
+    for (var i = 0, r = 0; i < L.length; i += 3, r++){
+      var row = document.createElement('div'), pat = ROWS[r % ROWS.length]; row.className = 'grow';
+      L.slice(i, i + 3).forEach(function(p, k){ var c = card(p, pat[k][1]); c.style.flexGrow = pat[k][0]; row.appendChild(c); });
+      $('grid').appendChild(row);
+    }
+    after(function(){ paintCards($('grid')); });
   }
 
   function postCard(p){ return '<a class="pcard" href="#post-' + p.id + '"><div class="plate">' + plateHTML() + '</div><div style="display:flex;justify-content:space-between;gap:8px"><span class="mono">' + esc(p.tag) + ' · ' + esc(p.date) + '</span><span class="mono" style="color:var(--accent)">Draft</span></div><b>' + esc(p.title) + '</b><span class="small">' + esc(p.dek) + '</span></a>'; }
@@ -151,7 +158,7 @@ import { Covers } from './covers.js';
     $('mImagesView').hidden = mediaMode !== 'images'; $('m3dView').hidden = mediaMode !== '3d';
     if (mediaMode === 'images'){
       Viewer.unmount();
-      var img = $('pMainImg'); img.alt = p.name + ' in ' + finishName(curFinish).toLowerCase(); fillImg(img, p.id, {w:1000, h:1020, finish:curFinish});
+      var img = $('pMainImg'); img.alt = p.name + ' in ' + finishName(curFinish).toLowerCase(); fillImg(img, p.id, {w:1000, h:960, finish:curFinish});
     } else {
       $('noGL').hidden = GL;
       after(function(){ if (GL){ Viewer.mount($('p3dHost')); Viewer.finish(curFinish); if (Viewer.current() !== p.id) Viewer.show(p.id); Viewer.inspect(false); } });
@@ -159,35 +166,51 @@ import { Covers } from './covers.js';
   }
   // scrolling down shows the object large and close up, one angle after another
   function renderDetails(){
-    var p = cur, D = [{ay:.85, ax:-.3, dist:10.5, cap:'Three-quarter'}, {ay:1.5, ax:-.05, dist:8, cap:'Profile'}, {detail:true, cap:'The cobalt part'}, {ax:-1.15, ay:.3, dist:9, cap:'From above'}, {ay:-.6, ax:.35, dist:7, cap:'Edge and finish'}];
-    $('pDetails').innerHTML = D.map(function(d, i){ return '<figure class="dfig"><div class="plate clean"><img class="snap" alt="' + esc(p.name + ', ' + d.cap.toLowerCase()) + '" hidden></div></figure>'; }).join('');
-    after(function(){ $('pDetails').querySelectorAll('.dfig').forEach(function(f, i){ var o = Object.assign({w:1300, h:1330, finish:curFinish}, D[i]); delete o.cap; if (window.innerWidth < 600){ o.w = 800; o.h = 820; } fillImg(f.querySelector('img'), p.id, o); }); });
+    var p = cur, D = [{ay:.85, ax:-.3, dist:10.5, cap:'Three-quarter'}, {ay:1.5, ax:-.05, dist:8, cap:'Profile'}, {detail:true, cap:'The cobalt part'}, {ax:-1.15, ay:.3, dist:9, cap:'From above'}, {ay:-.6, ax:.35, dist:7, cap:'Edge and finish'}, {ay:2.7, ax:-.25, dist:12, cap:'From the back'}];
+    document.querySelectorAll('#pGal [data-d]').forEach(function(t){ var d = D[+t.dataset.d]; t.innerHTML = '<div class="plate clean"><img class="snap" alt="' + esc(p.name + ', ' + d.cap.toLowerCase()) + '" hidden></div>'; });
+    after(function(){ document.querySelectorAll('#pGal [data-d]').forEach(function(t){
+      var r = t.getBoundingClientRect(), k = window.innerWidth < 600 ? 800 : 1300, w = k, h = Math.round(k * (r.height / (r.width || 1)) || k);
+      var o = Object.assign({w:w, h:h, finish:curFinish}, D[+t.dataset.d]); delete o.cap; fillImg(t.querySelector('img'), p.id, o); }); });
   }
   function renderSide(){
     var p = cur;
     $('pSizeWrap').innerHTML = p.sizes ? p.sizes.map(function(s){ return '<button type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === curSize) + '">' + esc(s) + '</button>'; }).join('') : '';
-    $('pFinishes').innerHTML = p.finishes.map(function(fid){ return '<button type="button" data-f="' + fid + '" aria-pressed="' + (fid === curFinish) + '" aria-label="' + finishName(fid) + '" title="' + finishName(fid) + '"><img alt="" hidden></button>'; }).join('');
-    after(function(){ $('pFinishes').querySelectorAll('[data-f]').forEach(function(b){ fillImg(b.querySelector('img'), p.id, {w:220, h:220, finish:b.dataset.f, dist:16}); }); });
-    $('pMeta').textContent = finishName(curFinish);
   }
   $('pSizeWrap').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if (!b) return; curSize = b.dataset.s; $('pSizeWrap').querySelectorAll('[data-s]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); });
-  $('pFinishes').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (!b) return; curFinish = b.dataset.f;
-    $('pFinishes').querySelectorAll('[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-    $('pMeta').textContent = finishName(curFinish);
-    Viewer.finish(curFinish); if (mediaMode === 'images') renderMedia(); renderDetails(); });
   $('mImages').onclick = function(){ mediaMode = 'images'; renderMedia(); };
   $('m3d').onclick = function(){ mediaMode = '3d'; renderMedia(); };
   $('zIn').onclick = function(){ Viewer.zoomBy(.85); }; $('zOut').onclick = function(){ Viewer.zoomBy(1.18); };
 ;
   $('pAdd').onclick = function(e){ e.stopPropagation(); if (cur.sizes && !curSize){ toast('Choose a size first'); $('pSizeWrap').querySelector('button').focus(); return; } addToCart(cur.id, curFinish, cur.sizes ? curSize : null); };
+  // Product information / Shipping & returns: the open panel folds shut while the other unfolds, as on UVU
+  var TABS = [['tabInfo', 'panInfo'], ['tabShip', 'panShip']], tabBusy = false;
+  function openTab(id, instant){
+    var from = TABS.filter(function(t){ return !$(t[1]).hidden; })[0], to = TABS.filter(function(t){ return t[0] === id; })[0];
+    TABS.forEach(function(t){ var on = t === to; $(t[0]).setAttribute('aria-selected', on); $(t[0]).tabIndex = on ? 0 : -1; });
+    if (!from || from === to) return;
+    var a = $(from[1]), b = $(to[1]);
+    if (instant || tabBusy || matchMedia('(prefers-reduced-motion: reduce)').matches){ a.hidden = true; b.hidden = false; a.style.height = b.style.height = ''; return; }
+    tabBusy = true;
+    var h = a.offsetHeight; b.hidden = false; var h2 = b.offsetHeight;
+    a.style.height = h + 'px'; b.style.height = '0px'; a.offsetHeight;
+    a.style.height = '0px'; b.style.height = h2 + 'px';
+    setTimeout(function(){ a.hidden = true; a.style.height = b.style.height = ''; tabBusy = false; }, 420);
+  }
+  TABS.forEach(function(t, i){
+    $(t[0]).onclick = function(){ openTab(t[0]); };
+    $(t[0]).onkeydown = function(e){ if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; var n = TABS[(i + 1) % 2][0]; openTab(n); $(n).focus(); };
+  });
+
   function enterProduct(id){
     var p = product(id); if (!p){ location.hash = 'shop'; return; }
     cur = p; curFinish = 'polished'; curSize = null; mediaMode = 'images';
+    $('pNum').textContent = '[' + (p.code || '').replace(/\D/g, '').replace(/^0(?=\d\d)/, '') + ']';
     $('pName').textContent = p.name; $('pPrice').textContent = money(p.price);
     $('pCopy').textContent = p.copy;
     $('pSpec').innerHTML = [['Part', p.code]].concat(p.spec).map(function(r){ return '<li>' + esc(r[0]) + ': ' + esc(r[1]) + '</li>'; }).join('');
     $('pSizeChartWrap').hidden = !p.sizes;
     $('pSizeChart').innerHTML = p.sizes ? '<thead><tr><th>Size</th><th>Inside diameter</th></tr></thead><tbody>' + p.sizes.map(function(s){ return '<tr><td>' + esc(s) + '</td><td>' + (RING_MM[s] || '—') + ' mm</td></tr>'; }).join('') + '</tbody>' : '';
+    openTab('tabInfo', true);
     renderSide(); renderMedia(); renderDetails();
   }
 
@@ -234,41 +257,56 @@ import { Covers } from './covers.js';
     var more = POSTS.filter(function(x){ return x.id !== id; }).slice(0, 3); $('postMore').innerHTML = more.map(postCard).join(''); after(function(){ paintPosts($('postMore'), more); });
   }
 
-  /* ---------- spinning chrome petal mark (footer) ---------- */
+  /* ---------- spinning chrome sphere (footer): the worn ball photo wraps the sphere and turns under fixed studio reflections ---------- */
   (function(){
     var el = $('spinLogo'), T = THREE; if (!el) return;
-    var fallback = '<svg class="kmk" aria-hidden="true" style="width:100%;height:100%"><use href="#kmark"/></svg>';
+    var SRC = import.meta.env.BASE_URL + 'chrome-sphere.jpg';
+    var fallback = '<img src="' + SRC + '" alt="" style="width:100%;height:100%;object-fit:contain">';
     if (!T){ el.innerHTML = fallback; return; }
     var rd; try { rd = new T.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { el.innerHTML = fallback; return; }
     rd.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); rd.outputEncoding = T.sRGBEncoding; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.1;
     el.appendChild(rd.domElement); rd.domElement.style.width = '100%'; rd.domElement.style.height = '100%';
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 50); cam.position.set(0, 0, 5.6);
-    // chrome needs a contrasty studio: hard white softboxes and dark bands
+    // a soft studio: bright softboxes, mid-grey floor, so the worn steel reads like the photo
     var ec = document.createElement('canvas'); ec.width = 1024; ec.height = 512; var x = ec.getContext('2d');
-    var gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.35, '#c9c9cf'); gr.addColorStop(.5, '#6c6c74'); gr.addColorStop(.62, '#2a2a30'); gr.addColorStop(1, '#8d8d95'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 512);
+    var gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.35, '#dcdce0'); gr.addColorStop(.5, '#a2a2aa'); gr.addColorStop(.62, '#6e6e76'); gr.addColorStop(1, '#bdbdc4'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 512);
     x.fillStyle = '#ffffff'; [[60, 70, 180, 60], [420, 40, 90, 150], [700, 90, 230, 50], [880, 300, 60, 120]].forEach(function(b){ x.fillRect(b[0], b[1], b[2], b[3]); });
-    x.fillStyle = '#0b0b0e'; x.fillRect(300, 120, 40, 330); x.fillRect(760, 200, 30, 260); x.fillStyle = '#ffffff'; x.fillRect(0, 230, 1024, 14);
+    x.fillStyle = '#4a4a52'; x.fillRect(300, 120, 40, 330); x.fillStyle = '#ffffff'; x.fillRect(0, 230, 1024, 14);
     var et = new T.CanvasTexture(ec); et.mapping = T.EquirectangularReflectionMapping; et.encoding = T.sRGBEncoding;
     scene.environment = new T.PMREMGenerator(rd).fromEquirectangular(et).texture;
-    // the petal outline: union of eight circles around a centre, like the flat mark
-    var N = 8, d = .66, a = .34, pts = [];
-    for (var k = 0; k < 360; k++){ var th = Math.PI*2*k/360, r = 0;
-      for (var i = 0; i < N; i++){ var D = th - Math.PI*2*i/N, disc = a*a - Math.pow(d*Math.sin(D), 2); if (disc >= 0) r = Math.max(r, d*Math.cos(D) + Math.sqrt(disc)); }
-      r /= (d + a); pts.push(new T.Vector2(r*Math.cos(th - Math.PI/2), r*Math.sin(th - Math.PI/2))); }
-    var chrome = new T.MeshStandardMaterial({color:0xf2f2f4, metalness:1, roughness:.16, envMapIntensity:1.6});
-    var g = new T.Group(), layers = [1, .8, .6, .4], depth = .12;
-    layers.forEach(function(s, i){
-      var sh = new T.Shape(pts.map(function(p){ return p.clone().multiplyScalar(s*1.15); }));
-      var geo = new T.ExtrudeGeometry(sh, {depth:depth, bevelEnabled:true, bevelThickness:.035, bevelSize:.035, bevelSegments:3, curveSegments:12});
-      var m = new T.Mesh(geo, chrome); m.position.z = i*depth; g.add(m);           // steps up toward the front
-      var back = m.clone(); back.rotation.y = Math.PI; back.position.z = -i*depth; g.add(back); // and mirrored on the back
-    });
+    // crop the ball out of the photo and mirror it side by side, so it wraps the sphere with no seam
+    var g = new T.Group(), chrome = new T.MeshStandardMaterial({color:0xffffff, metalness:1, roughness:.28, envMapIntensity:1.9});
+    var ball = new T.Mesh(new T.SphereGeometry(1.05, 96, 64), chrome); g.add(ball);
+    var im = new Image(); im.onload = function(){
+      var c = document.createElement('canvas'); c.width = 1024; c.height = 512; var cx = c.getContext('2d'), sx = im.width*.07, sw = im.width*.86;
+      cx.drawImage(im, sx, sx, sw, sw, 0, 0, 512, 512); cx.save(); cx.translate(1024, 0); cx.scale(-1, 1); cx.drawImage(im, sx, sx, sw, sw, 0, 0, 512, 512); cx.restore();
+      var tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = 4;
+      chrome.map = tx; chrome.bumpMap = tx; chrome.bumpScale = .012; chrome.needsUpdate = true;
+    };
+    im.src = SRC;
     scene.add(g);
     function size(){ var w = el.clientWidth, h = el.clientHeight; if (!w) return; rd.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
     size(); window.addEventListener('resize', size);
     var on = true; if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; }).observe(el);
-    function frame(t){ requestAnimationFrame(frame); if (!on || document.hidden) return;
-      g.rotation.y = RM ? .6 : t*.00045; g.rotation.x = Math.sin(t*.00025)*.16; rd.render(scene, cam); }
+    // drag to spin it; let go and it coasts, then eases back into its slow idle turn
+    var AUTO = RM ? 0 : .0075, vy = AUTO, vx = 0, drag = null;
+    g.rotation.set(.18, .6, 0);
+    el.addEventListener('pointerdown', function(e){ drag = {x:e.clientX, y:e.clientY, t:performance.now()}; vy = vx = 0; el.setPointerCapture(e.pointerId); el.classList.add('grab'); e.preventDefault(); });
+    el.addEventListener('pointermove', function(e){ if (!drag) return;
+      var now = performance.now(), dt = Math.max(8, now - drag.t), k = 3.2 / (el.clientWidth || 72);
+      var dy = (e.clientX - drag.x) * k, dx = (e.clientY - drag.y) * k;
+      g.rotation.y += dy; g.rotation.x = Math.max(-1.2, Math.min(1.2, g.rotation.x + dx));
+      vy = dy * 16 / dt; vx = dx * 16 / dt; drag = {x:e.clientX, y:e.clientY, t:now}; });
+    function release(){ if (!drag) return; if (performance.now() - drag.t > 80) vy = vx = 0; drag = null; el.classList.remove('grab'); }
+    el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+    var last = 0;
+    function frame(t){ requestAnimationFrame(frame); var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t; if (!on || document.hidden) return;
+      if (!drag){
+        vy += (AUTO - vy) * .03 * dt; vx *= Math.pow(.92, dt);
+        g.rotation.y += vy * dt; g.rotation.x = Math.max(-1.2, Math.min(1.2, g.rotation.x + vx * dt));
+        g.rotation.x += (.18 - g.rotation.x) * .01 * dt;
+      }
+      rd.render(scene, cam); }
     requestAnimationFrame(frame);
   })();
 
@@ -283,7 +321,7 @@ import { Covers } from './covers.js';
   });
 
   /* ---------- footer: date and live New York time, newsletter ---------- */
-  var fmtDate = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', day:'2-digit', month:'short', year:'numeric'});
+  var fmtDate = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', weekday:'short', day:'2-digit', month:'short', year:'numeric'});
   var fmtTime = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
   function tick(){ var n = new Date(); $('fDate').textContent = fmtDate.format(n).toUpperCase(); $('fDate').setAttribute('datetime', n.toISOString()); $('fTime').textContent = fmtTime.format(n) + ' ET'; }
   tick(); setInterval(tick, 1000);
@@ -300,7 +338,7 @@ import { Covers } from './covers.js';
     else if (h.indexOf('post-') === 0){ next = 'post'; arg = h.slice(5); }
     else if (h.indexOf('shop-') === 0){ next = 'shop'; var c0 = h.slice(5); if (CATS.some(function(c){ return c[0] === c0; })) cat = c0; }
     else if (h === 'shop'){ next = 'shop'; cat = 'all'; }
-    else if (h === 'journal' || h === 'about' || h === 'contact' || h === 'cart' || h === 'terms' || h === 'account') next = h;
+    else if (h === 'journal' || h === 'about' || h === 'contact' || h === 'cart' || h === 'terms' || h === 'privacy' || h === 'account') next = h;
     Viewer.unmount();
     document.querySelectorAll('[data-page]').forEach(function(el){ el.hidden = el.dataset.page !== next; });
     document.querySelectorAll('[data-nav]').forEach(function(a){ var on = a.dataset.nav === next || ((next === 'product' || next === 'shop') && a.dataset.nav === 'shop') || (next === 'post' && a.dataset.nav === 'journal'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

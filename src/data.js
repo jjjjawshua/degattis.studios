@@ -140,6 +140,6 @@ var POSTS = [
 function post(id){ for(var i=0;i<POSTS.length;i++) if(POSTS[i].id===id) return POSTS[i]; return null; }
 
 /* Outside links. Paste the degattis radio Spotify URL and the Instagram profile URL here; until then the site says "coming soon". */
-var LINKS = { spotify: '', instagram: '' };
+var LINKS = { spotify: 'https://open.spotify.com/playlist/4UiPw2r4vNqjDa6uxKX1L4', instagram: 'https://www.instagram.com/degattis.studios/' };
 
 export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS };
