@@ -45,7 +45,19 @@
     <div class="over">
       <h1 class="sr">degattis studios</h1>
       <div class="hcap"><p>Collection 001</p><p>Concept preview</p></div>
-      <div class="hclosed" role="status"><p>Site closed for now</p><p>Back soon</p></div>
+      <!-- closed for now: a centred sign-up, wired to Mailchimp (MAILCHIMP in src/data.js) -->
+      <div class="hclosed">
+        <p class="cmark" aria-hidden="true"><span class="w1">degattis</span><span class="w2">studios</span></p>
+        <p class="cmsg">Closed for now. Subscribe and be the first to know when we reopen.</p>
+        <form class="csub" id="csub" novalidate aria-label="Subscribe">
+          <label class="sr" for="csubEmail">Email</label>
+          <input type="email" id="csubEmail" name="EMAIL" placeholder="Enter your email" autocomplete="email" required>
+          <div class="sr" aria-hidden="true"><input type="text" id="csubTrap" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" id="csubGo">Subscribe</button>
+        </form>
+        <p class="cstatus" id="csubMsg" role="status" aria-live="polite"></p>
+        <p class="cfine">By subscribing you agree to receive emails from DeGattis Studios about launches and news. Unsubscribe at any time. <a href="#privacy">Privacy Policy</a> &amp; <a href="#terms">Terms</a>.</p>
+      </div>
       <form class="fnl" id="fnl" novalidate aria-label="Newsletter">
         <label class="sr" for="fnlEmail">Email</label>
         <input type="email" id="fnlEmail" placeholder="Email" autocomplete="email" required>
@@ -167,9 +179,9 @@
     <section class="block" style="padding-top:40px">
       <div class="shead stack"><h1>Privacy Policy</h1><span class="mono">Draft · updated 10 Dec 2026</span></div>
       <ol class="terms">
-        <li><b>What we collect.</b> Nothing yet. The site has no accounts, analytics or tracking cookies.</li>
+        <li><b>What we collect.</b> Only the email address you give us when you subscribe. The site has no accounts, analytics or tracking cookies.</li>
         <li><b>Your cart.</b> It is kept in your own browser's storage and never sent to us.</li>
-        <li><b>Forms.</b> The newsletter and contact forms check what you type but don't send or store it yet.</li>
+        <li><b>Email sign-up.</b> Your address is stored with Mailchimp, our email provider, and used only to send DeGattis Studios news and launch updates. Every email has an unsubscribe link, and you can ask us to delete your address at any time.</li>
         <li><b>Outside links.</b> Instagram and Spotify have their own privacy policies once you follow a link there.</li>
         <li><b>Changes.</b> This page will be updated before checkout or sign-ups go live.</li>
       </ol>

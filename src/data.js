@@ -144,5 +144,7 @@ var LINKS = { spotify: 'https://open.spotify.com/playlist/4UiPw2r4vNqjDa6uxKX1L4
 
 // While true the site is closed: every page sends visitors to the home page, which says so.
 var CLOSED = true;
+// The Mailchimp embedded-form address (Audience → Signup forms → Embedded forms → the form's action URL). Empty = sign-up not connected.
+var MAILCHIMP = 'https://degattisstudios.us12.list-manage.com/subscribe/post?u=a6b744050e49814e213ded780&id=3d531650c8&f_id=00b76de9f0';
 
-export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS, CLOSED };
+export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS, CLOSED, MAILCHIMP };

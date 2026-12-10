@@ -592,5 +592,22 @@ main.wrap:has(#shopSec){padding:calc(var(--barH) + 28px) max(20px,env(safe-area-
 /* ---------- closed for now (CLOSED in src/data.js): home only, no shop or cart ---------- */
 .hclosed{display:none}
 body.closed .hcap,body.closed .fnl,body.closed .fnote,body.closed .tlink,body.closed .topbar,body.closed .foot nav[aria-label=Studio]{display:none!important}
-body.closed .hclosed{display:block;position:absolute;left:0;right:0;bottom:clamp(32px,8vh,72px);text-align:center;color:#fff;font:400 12px/1.6 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
-body.closed .hclosed p{margin:0 auto;max-width:none;text-align:center}
+body.closed .hclosed{display:flex;flex-direction:column;align-items:center;gap:14px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 40px));text-align:center;color:var(--ink);pointer-events:auto}
+.hclosed p{margin:0;max-width:none}
+.cmark{font-size:clamp(30px,5vw,44px);line-height:1;white-space:nowrap}
+.cmark .w1{font:800 1em/1 var(--f-body);letter-spacing:-.04em}
+.cmark .w2{font-family:'Doto',var(--f-body);font-weight:900;font-variation-settings:'ROND' 100;letter-spacing:-.02em;margin-left:.08em}
+.cmsg{font:400 13px/1.45 var(--f-body);margin-bottom:6px!important}
+.csub{display:flex;flex-direction:column;gap:8px;width:100%}
+.csub input[type=email]{width:100%;max-width:none;box-sizing:border-box;padding:15px 14px;border:1px solid rgba(27,29,36,.25);border-radius:0;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:400 14px/1 var(--f-body);letter-spacing:0;text-transform:none}
+.csub input[type=email]::placeholder{color:var(--ink-2)}
+.csub input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.csub button{width:100%;padding:15px 14px;border:0;background:var(--accent);color:#fff;font:500 12px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.csub button:hover{filter:brightness(1.08)}
+.csub button:disabled{opacity:.7;cursor:progress}
+.csub button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cstatus{font:400 13px/1.4 var(--f-body);min-height:0}
+.cstatus:empty{display:none}
+.cstatus.bad{color:#b3261e}
+.cfine{font:400 11px/1.5 var(--f-body);color:var(--ink-2)}
+.cfine a{color:inherit;text-underline-offset:2px}
