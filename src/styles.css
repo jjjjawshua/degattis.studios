@@ -588,3 +588,9 @@ main.wrap:has(#shopSec){padding:calc(var(--barH) + 28px) max(20px,env(safe-area-
 /* footer chrome sphere: drag to spin */
 .foot .spinlogo{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .foot .spinlogo.grab{cursor:grabbing}
+
+/* ---------- closed for now (CLOSED in src/data.js): home only, no shop or cart ---------- */
+.hclosed{display:none}
+body.closed .hcap,body.closed .fnl,body.closed .fnote,body.closed .tlink,body.closed .topbar,body.closed .foot nav[aria-label=Studio]{display:none!important}
+body.closed .hclosed{display:block;position:absolute;left:0;right:0;bottom:clamp(32px,8vh,72px);text-align:center;color:#fff;font:400 12px/1.6 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+body.closed .hclosed p{margin:0 auto;max-width:none;text-align:center}
