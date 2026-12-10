@@ -611,7 +611,7 @@ body.closed .hclosed{display:flex;flex-direction:column;align-items:center;gap:1
 .cstatus.bad{color:#b3261e}
 .cfine{font:400 11px/1.5 var(--f-body);color:var(--ink-2)}
 .cfine a{color:inherit;text-underline-offset:2px}
-/* footer: sphere at the far left with the time beside it */
-.fmark{flex-direction:row;align-items:center;gap:16px}
-.fmark .ftime{display:flex;flex-direction:column;gap:2px}
+/* footer: time and sphere at the far right */
+.fmark{grid-column:-2/-1;flex-direction:row;align-items:center;justify-content:flex-end;gap:16px}
+.fmark .ftime{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
 @media (max-width:760px){ .fmark{grid-column:1/-1} }
