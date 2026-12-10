@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { KramSpectral } from './spectral.js';
-import { CATS, FINISHES, PRODUCTS, product, POSTS, post, LINKS, CLOSED } from './data.js';
+import { CATS, FINISHES, PRODUCTS, product, POSTS, post, LINKS, CLOSED, MAILCHIMP } from './data.js';
 import { Viewer } from './viewer.js';
 import { Covers } from './covers.js';
 
@@ -330,13 +330,41 @@ import { Covers } from './covers.js';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast('Enter an email like name@example.com'); $('fnlEmail').focus(); return; }
     $('fnlEmail').value = ''; toast('Thanks. Sign-up isn\'t connected yet, so nothing was saved.'); });
 
+  /* ---------- closed-page sign-up: Mailchimp's JSONP endpoint, so it works on a static host and stays on the page ---------- */
+  (function(){
+    var form = $('csub'); if (!form) return;
+    var msg = $('csubMsg'), btn = $('csubGo'), input = $('csubEmail'), n = 0;
+    function say(t, ok){ msg.textContent = t; msg.classList.toggle('bad', !ok); }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ say('Enter an email like name@example.com.', false); input.focus(); return; }
+      if ($('csubTrap').value) return;                                   // a bot filled the hidden field
+      if (!MAILCHIMP){ say('Sign-up isn\'t connected yet, so nothing was saved.', false); return; }
+      var url = MAILCHIMP.replace(/&amp;/g, '&'), u = url.match(/[?&]u=([^&]+)/), id = url.match(/[?&]id=([^&]+)/), cb = 'dgsMc' + (++n) + Date.now();
+      var sc = document.createElement('script'), done = false;
+      function finish(){ done = true; btn.disabled = false; btn.textContent = 'Subscribe'; delete window[cb]; sc.remove(); }
+      window[cb] = function(r){
+        finish();
+        if (r && r.result === 'success'){ input.value = ''; say('You\'re on the list. Check your inbox to confirm.', true); return; }
+        var t = String((r && r.msg) || '').replace(/<[^>]*>/g, '').replace(/^\d+\s*-\s*/, '');
+        say(/already subscribed/i.test(t) ? 'You\'re already on the list.' : (t || 'Something went wrong. Please try again.'), /already subscribed/i.test(t));
+      };
+      btn.disabled = true; btn.textContent = 'Subscribing…'; say('', true);
+      sc.src = url.replace('/post?', '/post-json?') + '&EMAIL=' + encodeURIComponent(v) + (u && id ? '&b_' + u[1] + '_' + id[1] + '=' : '') + '&c=' + cb;
+      sc.onerror = function(){ if (!done){ finish(); say('Couldn\'t reach the sign-up service. Please try again.', false); } };
+      setTimeout(function(){ if (!done){ finish(); say('Couldn\'t reach the sign-up service. Please try again.', false); } }, 12000);
+      document.head.appendChild(sc);
+    });
+  })();
+
   /* ---------- router ---------- */
   var page = null, prevPage = null;
   if (CLOSED) document.body.classList.add('closed');
   function route(){
     var h = (location.hash || '').slice(1), next = 'home', arg = null;
     // closed: any page link lands on the home page instead
-    if (CLOSED && h){ history.replaceState(null, '', location.pathname + location.search); h = ''; }
+    if (CLOSED && h && h !== 'privacy' && h !== 'terms'){ history.replaceState(null, '', location.pathname + location.search); h = ''; }
     if (h.indexOf('product-') === 0){ next = 'product'; arg = h.slice(8); }
     else if (h.indexOf('post-') === 0){ next = 'post'; arg = h.slice(5); }
     else if (h.indexOf('shop-') === 0){ next = 'shop'; var c0 = h.slice(5); if (CATS.some(function(c){ return c[0] === c0; })) cat = c0; }
