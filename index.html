@@ -250,11 +250,6 @@
 
 <!-- footer: contact and legal, outside links, New York clock, turning chrome mark -->
 <footer class="foot">
-  <!-- far left: the spinning sphere with the New York time beside it -->
-  <div class="fcol fmark">
-    <div class="spinlogo" id="spinLogo" role="img" aria-label="Chrome sphere, turning. Drag to spin it."></div>
-    <div class="ftime"><span id="fTime" aria-label="Time in New York"></span><time id="fDate"></time></div>
-  </div>
   <nav class="fcol" aria-label="Studio">
     <a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a>
   </nav>
@@ -262,6 +257,11 @@
     <a class="flink" data-link="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
     <a class="flink" data-link="spotify" href="#" target="_blank" rel="noopener">Spotify</a>
   </nav>
+  <!-- far right: the New York time with the spinning sphere at the edge -->
+  <div class="fcol fmark">
+    <div class="ftime"><span id="fTime" aria-label="Time in New York"></span><time id="fDate"></time></div>
+    <div class="spinlogo" id="spinLogo" role="img" aria-label="Chrome sphere, turning. Drag to spin it."></div>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

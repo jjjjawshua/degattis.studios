@@ -596,7 +596,7 @@ body.closed .hclosed{display:flex;flex-direction:column;align-items:center;gap:1
 .hclosed p{margin:0;max-width:none}
 .cmark{font-size:clamp(30px,5vw,44px);line-height:1;white-space:nowrap}
 .cmark .w1{font:800 1em/1 var(--f-body);letter-spacing:-.04em}
-.cmark .w2{font-family:'Doto',var(--f-body);font-weight:900;font-variation-settings:'ROND' 100;letter-spacing:-.02em;margin-left:.08em}
+.cmark .w2{font-family:'Doto',var(--f-body);font-weight:900;font-variation-settings:'ROND' 100;letter-spacing:-.02em;margin-left:.28em}
 .cmsg{font:400 13px/1.45 var(--f-body);margin-bottom:6px!important}
 .csub{display:flex;flex-direction:column;gap:8px;width:100%}
 .csub input[type=email]{width:100%;max-width:none;box-sizing:border-box;padding:15px 14px;border:1px solid rgba(27,29,36,.25);border-radius:0;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:400 14px/1 var(--f-body);letter-spacing:0;text-transform:none}
@@ -611,7 +611,14 @@ body.closed .hclosed{display:flex;flex-direction:column;align-items:center;gap:1
 .cstatus.bad{color:#b3261e}
 .cfine{font:400 11px/1.5 var(--f-body);color:var(--ink-2)}
 .cfine a{color:inherit;text-underline-offset:2px}
-/* footer: sphere at the far left with the time beside it */
-.fmark{flex-direction:row;align-items:center;gap:16px}
-.fmark .ftime{display:flex;flex-direction:column;gap:2px}
-@media (max-width:760px){ .fmark{grid-column:1/-1} }
+/* footer: time and sphere at the far right */
+.fmark{grid-column:-2/-1;flex-direction:row;align-items:center;justify-content:flex-end;gap:16px}
+.foot{align-items:center}   /* links, time and sphere share one middle line */
+.fmark .ftime{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap}
+/* the sphere never shrinks; on phones the links take only their width so the full date and sphere fit beside them */
+.fmark .spinlogo{flex:0 0 auto}
+@media (max-width:760px){
+  .foot{grid-template-columns:auto minmax(0,1fr);column-gap:16px}
+  .fmark{gap:12px}
+  .foot .spinlogo{width:52px}
+}
