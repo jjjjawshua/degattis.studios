@@ -58,6 +58,13 @@
         <p class="cstatus" id="csubMsg" role="status" aria-live="polite"></p>
         <p class="cfine">By subscribing you agree to receive emails from DeGattis Studios about launches and news. Unsubscribe at any time. <a href="#privacy">Privacy Policy</a> &amp; <a href="#terms">Terms</a>.</p>
       </div>
+      <!-- closed for now: owner preview password, bottom of the page (PREVIEW_HASH in src/data.js) -->
+      <form class="cpass" id="cpass" novalidate aria-label="Preview login">
+        <label class="sr" for="cpassIn">Password</label>
+        <input type="password" id="cpassIn" placeholder="Password" autocomplete="current-password">
+        <button type="submit" id="cpassGo">Enter</button>
+        <p class="cpassmsg" id="cpassMsg" role="status" aria-live="polite"></p>
+      </form>
       <form class="fnl" id="fnl" novalidate aria-label="Newsletter">
         <label class="sr" for="fnlEmail">Email</label>
         <input type="email" id="fnlEmail" placeholder="Email" autocomplete="email" required>
@@ -263,6 +270,8 @@
     <div class="spinlogo" id="spinLogo" role="img" aria-label="Chrome sphere, turning. Drag to spin it."></div>
   </div>
 </footer>
+<!-- shown only while the preview password has unlocked a closed site -->
+<button type="button" class="pvtag" id="pvLock" hidden>Preview mode · Lock</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

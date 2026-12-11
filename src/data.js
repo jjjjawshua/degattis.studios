@@ -147,4 +147,8 @@ var CLOSED = true;
 // The Mailchimp embedded-form address (Audience → Signup forms → Embedded forms → the form's action URL). Empty = sign-up not connected.
 var MAILCHIMP = 'https://degattisstudios.us12.list-manage.com/subscribe/post?u=a6b744050e49814e213ded780&id=3d531650c8&f_id=00b76de9f0';
 
-export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS, CLOSED, MAILCHIMP };
+// SHA-256 hash (hex) of the preview password typed at the bottom of the closed home page.
+// The right password opens the full site in that browser only. Empty = no password set.
+// The repo is public, so this keeps casual visitors out; it is not real security.
+var PREVIEW_HASH = 'd9d748399646337819c2e509bcc0cb090f88420a98e6bca7e29f193fd3eb6857';
+export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS, CLOSED, MAILCHIMP, PREVIEW_HASH };

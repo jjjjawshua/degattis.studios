@@ -1,6 +1,12 @@
 import * as THREE from 'three';
 import { KramSpectral } from './spectral.js';
-import { CATS, FINISHES, PRODUCTS, product, POSTS, post, LINKS, CLOSED, MAILCHIMP } from './data.js';
+import { CATS, FINISHES, PRODUCTS, product, POSTS, post, LINKS, CLOSED as SITE_CLOSED, MAILCHIMP, PREVIEW_HASH } from './data.js';
+
+/* ---------- preview password: the right one opens a closed site in this browser ---------- */
+var PV_KEY = 'dgsPreview';
+function pvGet(){ try { return localStorage.getItem(PV_KEY); } catch (e){ return null; } }
+var PREVIEW_ON = !!(SITE_CLOSED && PREVIEW_HASH && pvGet() === PREVIEW_HASH);
+var CLOSED = SITE_CLOSED && !PREVIEW_ON;
 import { Viewer } from './viewer.js';
 import { Covers } from './covers.js';
 
@@ -355,6 +361,31 @@ import { Covers } from './covers.js';
       sc.onerror = function(){ if (!done){ finish(); say('Couldn\'t reach the sign-up service. Please try again.', false); } };
       setTimeout(function(){ if (!done){ finish(); say('Couldn\'t reach the sign-up service. Please try again.', false); } }, 12000);
       document.head.appendChild(sc);
+    });
+  })();
+
+  /* ---------- preview login (closed home page) and lock ---------- */
+  (function(){
+    var f = $('cpass'), inp = $('cpassIn'), msg = $('cpassMsg'), lock = $('pvLock');
+    if (PREVIEW_ON){ lock.hidden = false; }
+    lock.addEventListener('click', function(){
+      try { localStorage.removeItem(PV_KEY); } catch (e){}
+      location.replace(location.pathname + location.search);
+    });
+    if (!f) return;
+    function say(t){ msg.textContent = t; }
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var pw = inp.value;
+      if (!pw){ say('Enter the password.'); return; }
+      if (!PREVIEW_HASH){ say('No preview password is set yet.'); return; }
+      if (!(window.crypto && crypto.subtle)){ say('This browser can\'t check the password.'); return; }
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw)).then(function(buf){
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+        if (hex !== PREVIEW_HASH){ inp.value = ''; say('Wrong password.'); return; }
+        try { localStorage.setItem(PV_KEY, hex); } catch (err){ say('Couldn\'t save the login in this browser.'); return; }
+        location.replace(location.pathname + location.search);
+      });
     });
   })();
 
