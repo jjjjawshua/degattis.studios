@@ -27,7 +27,7 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 
 The site is white with one small typeface (Kode Mono). The logo (`public/logo.svg`) and list sit top left, the cart top right and the newsletter bottom left. Links are grey capitals in square brackets, black when hovered or current, and the pointer becomes a + over anything clickable. Images start at the 25% line and text at the 50% line. On phones the list sits above the content and the newsletter below it.
 
-While `CLOSED` is `true` in `src/data.js`, visitors get a plain white page with the sign-up, and only the terms open. The owner password (`PREVIEW_HASH`) opens the full site in that browser.
+While `CLOSED` is `true` in `src/data.js`, visitors get a plain white page with a padlock turning in 0s and 1s (`src/art/lock.js`) above the sign-up, and only the terms open. The owner password (`PREVIEW_HASH`) opens the full site in that browser.
 
 Two studio tools ship as standalone pages in `public/tools/`: the visual direction board and the Radio cover generator.
 

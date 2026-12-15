@@ -2,6 +2,7 @@ import { FINISHES, PRODUCTS, product, LINKS, CLOSED as SITE_CLOSED, MAILCHIMP, P
 import { Viewer } from './viewer.js';
 import { createDrawing } from './art/drawing.js';
 import { WEEK } from './art/week.js';
+import { LOCK } from './art/lock.js';
 import { startClock } from './clock.js';
 
 (function(){
@@ -78,6 +79,9 @@ import { startClock } from './clock.js';
   /* ---------- home: a different drawing each day; and the clock at the bottom right of every page ---------- */
   var drawing = createDrawing($('art')), asked = (new URLSearchParams(location.search).get('day') || '').toLowerCase();   // ?day=friday shows that day's drawing
   startClock($('clock'), function(today){ drawing.show(WEEK[asked] || WEEK[today]); });
+
+  /* ---------- closed page: a padlock turning above the sign-up ---------- */
+  var lock = createDrawing($('lock')); lock.show(LOCK);
 
   /* ---------- shop ---------- */
   function renderShop(){
@@ -188,6 +192,7 @@ import { startClock } from './clock.js';
     document.querySelectorAll('[data-page]').forEach(function(el){ el.hidden = el.dataset.page !== next; });
     document.querySelectorAll('[data-nav]').forEach(function(a){ if (a.dataset.nav === (PARENT[next] || next)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (next === 'home') drawing.start(); else drawing.stop();
+    if (next === 'closed') lock.start(); else lock.stop();
     if (next === 'shop') renderShop(); else if (next === 'product') renderProduct(arg); else if (next === 'cart') renderCart();
     if (h === 'privacy') $('privacySec').scrollIntoView(); else window.scrollTo(0, 0);
   }
