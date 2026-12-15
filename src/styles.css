@@ -19,7 +19,7 @@ a{color:inherit;text-underline-offset:3px}
 a:hover{color:var(--soft)}
 button{all:unset;box-sizing:border-box}
 /* anything clickable turns the arrow into a + (black with a white edge, so it shows on both) */
-a,button,select,label[for],.net.on{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 3v18M3 12h18' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M12 4v16M4 12h16' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 12 12,crosshair}
+a,button,select,label[for]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 3v18M3 12h18' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M12 4v16M4 12h16' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 12 12,crosshair}
 /* links and small buttons: grey capitals in square brackets, black when hovered or current */
 .lk{color:var(--grey);text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .lk::before{content:"["} .lk::after{content:"]"}
@@ -49,15 +49,11 @@ input,textarea{text-transform:none}
 .text>*{max-width:68ch}
 .terms section p+p{margin-top:10px}
 
-/* home */
-.home{position:relative;height:100vh;height:100svh;padding:0 var(--right) 0 var(--col)}
-.net{position:relative;height:100%}
-.net canvas{width:100%;height:100%;touch-action:pan-y}
-.home{display:grid}
-.home>*{grid-area:1/1;min-width:0;min-height:0}
-/* in the open space between the branches */
-.season{align-self:start;justify-self:start;position:relative;left:68%;top:52%;padding:2px 8px;background:var(--ink);color:#fff;text-transform:uppercase;white-space:nowrap;pointer-events:none}
-.nettip{z-index:1;position:absolute;pointer-events:none;background:#fff;padding:0 4px;color:var(--ink)}
+/* home: a drawing made of characters, as large as the screen allows */
+.home{height:100vh;height:100svh;min-height:420px;padding:var(--pad) var(--right) 44px var(--col)}
+.art{height:100%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.art:active{cursor:grabbing}
+.art pre{width:max-content;margin:0;font-family:var(--font);color:#222;text-transform:none;font-variant-ligatures:none;-webkit-text-size-adjust:none;text-size-adjust:none}
 
 /* sign-up and password rows */
 .signup{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:min(320px,calc(100vw - 2*var(--pad)))}
@@ -125,9 +121,10 @@ body.closed :is(.side nav,.cartlink,.foot){display:none}
 .cform [aria-invalid=true]{border-color:var(--red)}
 .cform :is(input,select,textarea):focus{outline:none;border-color:var(--ink)}
 
-/* newsletter bottom left, lock bottom right */
+/* newsletter bottom left, date and time bottom right (the lock sits above them while previewing) */
 .foot .signup{position:fixed;left:max(var(--pad),env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + var(--pad));z-index:10;width:min(240px,calc(var(--col) - 2*var(--pad)));gap:2px}
-.pvtag{position:fixed;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + var(--pad));z-index:10}
+.corner{display:grid;gap:8px;justify-items:end;text-align:right;position:fixed;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + var(--pad));z-index:10}
+.clock{display:flex;gap:1.4ch;padding-left:8px;background:#fff;line-height:21px;white-space:nowrap}   /* white behind it, for where it passes over images */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--pad));z-index:20;padding:8px 12px;background:var(--ink);color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
@@ -147,19 +144,21 @@ body.closed :is(.side nav,.cartlink,.foot){display:none}
   .pimgs{position:static}
   .pmain{aspect-ratio:1}
   .pthumbs button{width:44px;height:44px}
-  /* home: the list keeps the left, the network fills the space to its right, and the newsletter closes the same screen */
+  /* home: the list keeps the left, the drawing takes the space to its right, and the newsletter closes the same screen */
   body:has(.home:not([hidden])) .side{position:absolute;padding:0}
-  .home{height:calc(100svh - 92px);min-height:480px;padding:calc(env(safe-area-inset-top,0px) + 108px) 2px 12px 86px}
-  .season{left:50%}
+  .home{height:calc(100svh - 126px);padding:calc(env(safe-area-inset-top,0px) + 64px) 0 12px 92px}
   .panel,.text,.product{padding-bottom:64px}
-  .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 20px)}
-  .foot .signup{position:static;width:min(240px,60vw)}
+  .foot{display:grid;gap:14px;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 20px)}
+  .foot .signup{position:static;width:100%}
   input,select,textarea{font-size:16px}   /* iOS zooms into anything smaller */
   .crow{grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px}
   .crow img{width:56px;height:56px}
   .crow .r{grid-column:3}
   .crow .qty{grid-column:2;grid-row:2}
-  .pvtag{position:static}
+  .foot{position:relative}
+  .corner{position:static;justify-items:start}
+  .pvtag{position:absolute;right:var(--pad);top:0}   /* level with the newsletter label, so the date has the whole line */
+  .clock{padding:0;gap:1ch;font-size:min(13px,3.5vw)}
   body.closed .side{position:absolute;padding:0}
   body.closed .text{padding-top:136px}
 }

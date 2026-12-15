@@ -17,7 +17,7 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 
 | Page | Hash | What it does |
 | --- | --- | --- |
-| Home | `#` | This season's pieces drawn as a network (`src/network.js`): weight sets how wide a burst is, price its number of lines, size its spike at the edge; clicking a centre opens the piece |
+| Home | `#` | A drawing made of characters, a different one each day of the week in New York (`src/art/week.js`); drag to turn it, and add `?day=friday` to the address to see another day. The date and New York time sit at the bottom right of every page (`src/clock.js`) |
 | Info | `#info` | Who the studio is, Instagram and Spotify |
 | Archive | `#archive`, `#archive-<id>` | Every piece as images only; clicking one opens more views and a small description |
 | Shop | `#shop` | The same pieces with name and price |
@@ -41,11 +41,10 @@ src/styles.css      all styles; tokens at the top
 src/app.js          router, home, work, shop, product, cart, sign-ups, preview password
 src/data.js         catalogue (PRODUCTS), outside LINKS, CLOSED, MAILCHIMP; journal POSTS are kept but not shown
 src/viewer.js       one shared three.js renderer: product models, finishes, snapshots
-src/network.js      the home page drawing
+src/art/            the home page drawings: week.js (which day shows what), drawing.js (points to characters), shape.js (building shapes), one file per drawing
+src/clock.js        the date and time (Eastern)
 src/spectral.js     drawing helpers used by the viewer
 ```
-
-**Start a new season:** in `src/data.js`, raise `SEASON` and list up to ten product ids in `SEASON_PIECES`. The label updates and the network is redrawn in a new arrangement.
 
 **Add a product:** add an entry to `PRODUCTS` in `src/data.js`. Give it a `build` (`plate`, `band`, `tray`, `dish` or `rod` with sizes) to get a 3D model without writing geometry, or add a bespoke builder to `B` in `src/viewer.js`.
 
