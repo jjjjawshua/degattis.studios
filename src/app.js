@@ -1,6 +1,8 @@
-import { FINISHES, PRODUCTS, product, LINKS, SEASON, SEASON_PIECES, CLOSED as SITE_CLOSED, MAILCHIMP, PREVIEW_HASH } from './data.js';
+import { FINISHES, PRODUCTS, product, LINKS, CLOSED as SITE_CLOSED, MAILCHIMP, PREVIEW_HASH } from './data.js';
 import { Viewer } from './viewer.js';
-import { createNetwork } from './network.js';
+import { createDrawing } from './art/drawing.js';
+import { WEEK } from './art/week.js';
+import { startClock } from './clock.js';
 
 (function(){
   'use strict';
@@ -73,10 +75,9 @@ import { createNetwork } from './network.js';
     if (e.target.closest('#checkout')) $('cartNote').textContent = 'checkout isn\'t connected yet, so nothing was charged.';
   });
 
-  /* ---------- home: this season's pieces drawn as a network; clicking a centre opens that piece ---------- */
-  var net = null;
-  $('season').textContent = 'season ' + String(SEASON).padStart(2, '0');
-  function renderHome(){ net = net || createNetwork($('homeNet'), SEASON_PIECES.slice(0, 10).map(product).filter(Boolean), SEASON, function(id){ location.hash = 'archive-' + id; }); net.start(); }
+  /* ---------- home: a different drawing each day; and the clock at the bottom right of every page ---------- */
+  var drawing = createDrawing($('art')), asked = (new URLSearchParams(location.search).get('day') || '').toLowerCase();   // ?day=friday shows that day's drawing
+  startClock($('clock'), function(today){ drawing.show(WEEK[asked] || WEEK[today]); });
 
   /* ---------- archive: images only; a piece opens with more views and a small description ---------- */
   function renderArchive(){
@@ -197,10 +198,11 @@ import { createNetwork } from './network.js';
     else if (PAGES.indexOf(next) < 0) next = 'home';
     if (CLOSED && next !== 'terms') next = 'closed';
     if ((next === 'home' || next === 'closed') && h) history.replaceState(null, '', location.pathname + location.search);
-    page = next; if (net && next !== 'home') net.stop();
+    page = next;
     document.querySelectorAll('[data-page]').forEach(function(el){ el.hidden = el.dataset.page !== next; });
     document.querySelectorAll('[data-nav]').forEach(function(a){ if (a.dataset.nav === (PARENT[next] || next)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (next === 'home') renderHome(); else if (next === 'archive') renderArchive(); else if (next === 'piece') renderPiece(arg); else if (next === 'shop') renderShop(); else if (next === 'product') renderProduct(arg); else if (next === 'cart') renderCart();
+    if (next === 'home') drawing.start(); else drawing.stop();
+    if (next === 'archive') renderArchive(); else if (next === 'piece') renderPiece(arg); else if (next === 'shop') renderShop(); else if (next === 'product') renderProduct(arg); else if (next === 'cart') renderCart();
     if (h === 'privacy') $('privacySec').scrollIntoView(); else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);

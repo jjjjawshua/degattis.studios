@@ -31,11 +31,10 @@
 </header>
 <a class="lk cartlink" href="#cart" data-nav="cart">cart<span id="cartCount"></span></a>
 
-<!-- ============ HOME (open): the catalogue as a network (src/network.js) ============ -->
+<!-- ============ HOME (open): a drawing made of characters, a different one each day (src/art/week.js) ============ -->
 <main data-page="home" class="home" hidden>
   <h1 class="sr">degattis studios</h1>
-  <div class="net" id="homeNet" role="img" aria-label="Network drawing: every piece is a burst of lines, sized by its weight and joined to its neighbours"></div>
-  <p class="season" id="season"></p>
+  <div class="art" id="art" role="img"></div>
 </main>
 
 <!-- ============ HOME (closed): plain white, sign-up in the middle, owner password at the bottom ============ -->
@@ -144,7 +143,10 @@
     <div class="sr" aria-hidden="true"><input type="text" data-trap tabindex="-1" autocomplete="off"></div>
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
-  <button type="button" class="lk pvtag" id="pvLock" hidden title="Close the site again in this browser">lock</button>
+  <div class="corner">
+    <button type="button" class="lk pvtag" id="pvLock" hidden title="Close the site again in this browser">lock</button>
+    <p class="clock" id="clock" aria-label="Date and time in New York"></p>
+  </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

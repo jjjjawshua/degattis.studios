@@ -142,11 +142,6 @@ function post(id){ for(var i=0;i<POSTS.length;i++) if(POSTS[i].id===id) return P
 /* Outside links. Paste the degattis radio Spotify URL and the Instagram profile URL here; until then the site says "coming soon". */
 var LINKS = { spotify: 'https://open.spotify.com/playlist/4UiPw2r4vNqjDa6uxKX1L4', instagram: 'https://www.instagram.com/degattis.studios/' };
 
-// The season shown on the home page network. Raise it when the catalogue changes: the label updates and the network is redrawn in a new arrangement.
-var SEASON = 1;
-// The pieces in this season's network (ids from PRODUCTS), ten at most.
-var SEASON_PIECES = ['loop-opener', 'carabiner', 'key-tag', 'bolt-ring', 'disc-pendant', 'signet-ring', 'ashtray', 'desk-tray', 'candle-holder', 'record-weight'];
-
 // While true the site is closed: every page sends visitors to the home page, which says so.
 var CLOSED = true;
 // The Mailchimp embedded-form address (Audience → Signup forms → Embedded forms → the form's action URL). Empty = sign-up not connected.
@@ -156,4 +151,4 @@ var MAILCHIMP = 'https://degattisstudios.us12.list-manage.com/subscribe/post?u=a
 // The right password opens the full site in that browser only. Empty = no password set.
 // The repo is public, so this keeps casual visitors out; it is not real security.
 var PREVIEW_HASH = 'd9d748399646337819c2e509bcc0cb090f88420a98e6bca7e29f193fd3eb6857';
-export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS, SEASON, SEASON_PIECES, CLOSED, MAILCHIMP, PREVIEW_HASH };
+export { CATS, FINISHES, METAL, PRODUCTS, product, EDITIONS, POSTS, post, LINKS, CLOSED, MAILCHIMP, PREVIEW_HASH };
