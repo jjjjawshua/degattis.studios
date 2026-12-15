@@ -147,8 +147,10 @@ body.closed :is(.side nav,.cartlink,.foot){display:none}
   .pimgs{position:static}
   .pmain{aspect-ratio:1}
   .pthumbs button{width:44px;height:44px}
-  .season{left:62%}
-  .home{height:120vw;max-height:80svh;padding:0;margin:20px 0 28px}
+  /* home: the list keeps the left, the network fills the space to its right, and the newsletter closes the same screen */
+  body:has(.home:not([hidden])) .side{position:absolute;padding:0}
+  .home{height:calc(100svh - 92px);min-height:480px;padding:calc(env(safe-area-inset-top,0px) + 108px) 2px 12px 86px}
+  .season{left:50%}
   .panel,.text,.product{padding-bottom:64px}
   .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 20px)}
   .foot .signup{position:static;width:min(240px,60vw)}
