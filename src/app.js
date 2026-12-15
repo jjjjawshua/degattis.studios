@@ -79,19 +79,6 @@ import { startClock } from './clock.js';
   var drawing = createDrawing($('art')), asked = (new URLSearchParams(location.search).get('day') || '').toLowerCase();   // ?day=friday shows that day's drawing
   startClock($('clock'), function(today){ drawing.show(WEEK[asked] || WEEK[today]); });
 
-  /* ---------- archive: images only; a piece opens with more views and a small description ---------- */
-  function renderArchive(){
-    if (!$('archiveGrid').children.length) $('archiveGrid').innerHTML = PRODUCTS.map(function(p){
-      return '<a class="tile" href="#archive-' + p.id + '"><img data-id="' + p.id + '" alt="' + esc(p.name) + '"></a>'; }).join('');
-    fillAll($('archiveGrid'), {w:480, h:640, ay:.7, ax:-.25, dist:19});
-  }
-  function renderPiece(id){
-    var p = product(id);
-    $('aName').textContent = p.name; $('aCopy').textContent = p.copy;
-    $('aViews').innerHTML = VIEWS.map(function(v){ return '<div class="tile"><img alt="' + esc(p.name + ', ' + v[0]) + '"></div>'; }).join('');
-    $('aViews').querySelectorAll('img').forEach(function(img, i){ fill(img, id, Object.assign({w:720, h:960}, VIEWS[i][1], VIEWS[i][1].detail ? {} : {dist:18})); });
-  }
-
   /* ---------- shop ---------- */
   function renderShop(){
     if (!$('shopGrid').children.length) $('shopGrid').innerHTML = PRODUCTS.map(function(p){
@@ -188,12 +175,11 @@ import { startClock } from './clock.js';
   var page = null;
   document.body.classList.toggle('closed', CLOSED);
   // privacy lives on the terms page; about is the old name for info
-  var ALIAS = {about:'info', privacy:'terms', work:'archive'}, PAGES = ['info', 'archive', 'shop', 'terms', 'cart', 'contact'];
-  var PARENT = {product:'shop', piece:'archive'};   // which list item a detail page belongs to
+  var ALIAS = {about:'info', privacy:'terms'}, PAGES = ['info', 'shop', 'terms', 'cart', 'contact'];
+  var PARENT = {product:'shop'};   // which list item a detail page belongs to
   function route(){
     var h = location.hash.slice(1), next = ALIAS[h] || h, arg = null;
     if (next.indexOf('product-') === 0 && product(next.slice(8))){ arg = next.slice(8); next = 'product'; }
-    else if (next.indexOf('archive-') === 0 && product(next.slice(8))){ arg = next.slice(8); next = 'piece'; }
     else if (next.indexOf('shop-') === 0) next = 'shop';
     else if (PAGES.indexOf(next) < 0) next = 'home';
     if (CLOSED && next !== 'terms') next = 'closed';
@@ -202,7 +188,7 @@ import { startClock } from './clock.js';
     document.querySelectorAll('[data-page]').forEach(function(el){ el.hidden = el.dataset.page !== next; });
     document.querySelectorAll('[data-nav]').forEach(function(a){ if (a.dataset.nav === (PARENT[next] || next)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (next === 'home') drawing.start(); else drawing.stop();
-    if (next === 'archive') renderArchive(); else if (next === 'piece') renderPiece(arg); else if (next === 'shop') renderShop(); else if (next === 'product') renderProduct(arg); else if (next === 'cart') renderCart();
+    if (next === 'shop') renderShop(); else if (next === 'product') renderProduct(arg); else if (next === 'cart') renderCart();
     if (h === 'privacy') $('privacySec').scrollIntoView(); else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);

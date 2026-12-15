@@ -19,8 +19,7 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 | --- | --- | --- |
 | Home | `#` | A drawing made of characters, a different one each day of the week in New York (`src/art/week.js`); drag to turn it, and add `?day=friday` to the address to see another day. The date and New York time sit at the bottom right of every page (`src/clock.js`) |
 | Info | `#info` | Who the studio is, Instagram and Spotify |
-| Archive | `#archive`, `#archive-<id>` | Every piece as images only; clicking one opens more views and a small description |
-| Shop | `#shop` | The same pieces with name and price |
+| Shop | `#shop` | Every piece with name and price |
 | Product | `#product-<id>` | Six views, size, add to cart, details |
 | Terms | `#terms`, `#privacy` | Draft terms, shipping, returns and privacy on one page |
 | Cart | `#cart` | Quantities and subtotal; the list shows the count |

@@ -71,14 +71,10 @@ input,textarea{text-transform:none}
 /* closed: only the name stays in the list */
 body.closed :is(.side nav,.cartlink,.foot){display:none}
 
-/* archive: images only */
-.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.aviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.piece .pinfo{position:sticky;top:var(--pad);align-self:start;justify-items:start}
 .tile{display:block;position:relative;aspect-ratio:3/4;background:#f4f4f4}
 .tile img,.pmain img,.pthumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
-/* shop: the same piece on plain white, name and price under it */
+/* shop: each piece on plain white, name and price under it */
 .shopgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px var(--gap)}
 .item{text-decoration:none;min-width:0}
 .item .tile{background:none;aspect-ratio:1/1.1}
@@ -128,7 +124,7 @@ body.closed :is(.side nav,.cartlink,.foot){display:none}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--pad));z-index:20;padding:8px 12px;background:var(--ink);color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
-@media (max-width:1000px){ .agrid,.shopgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .product{gap:4vw} .foot .srow{gap:6px} }
+@media (max-width:1000px){ .shopgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .product{gap:4vw} .foot .srow{gap:6px} }
 
 /* phones: the list sits on top of the page, content runs full width under it */
 @media (max-width:700px){
@@ -137,8 +133,6 @@ body.closed :is(.side nav,.cartlink,.foot){display:none}
   .cartlink{position:absolute}
   .panel,.text,.product{padding:28px var(--pad) 96px}
   .text>*{max-width:none}
-  .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .piece .pinfo{position:static;order:-1}
   .shopgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--gap)}
   .product{grid-template-columns:1fr;gap:28px}
   .pimgs{position:static}
