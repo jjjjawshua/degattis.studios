@@ -1,6 +1,6 @@
 # degattis studios
 
-Site for **degattis studios**, a studio making metal objects with one cobalt part, with a journal and a link to degattis radio on Spotify.
+Site for **degattis studios**, a studio making metal objects with one cobalt part.
 
 ## Run it
 
@@ -17,16 +17,18 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 
 | Page | Hash | What it does |
 | --- | --- | --- |
-| Home | `#` | The frosted Echo-palette artwork fills the screen, with a two-line caption and the newsletter field at the bottom |
-| Shop | `#shop`, `#shop-<category>` | 30 objects in a gapless four-across grid (name, price, finish); hover a tile for a second angle; footer links open it filtered |
-| Product | `#product-<id>` | Name, price, finish, size, add to cart and details; renders or live 3D, close-ups on scroll |
-| Journal | `#journal`, `#post-<id>` | Posts with generative covers |
-| About | `#about` | Who the studio is |
-| Contact | `#contact` | Email plus a contact form (topic, order number, name, email, message) |
-| Cart | `#cart` | Cart page; the header Cart (n) opens a dropdown |
-| Terms, Account | `#terms`, `#account` | Draft terms; account placeholder until checkout |
+| Home | `#` | This season's pieces drawn as a network (`src/network.js`): weight sets how wide a burst is, price its number of lines, size its spike at the edge; clicking a centre opens the piece |
+| Info | `#info` | Who the studio is, Instagram and Spotify |
+| Archive | `#archive`, `#archive-<id>` | Every piece as images only; clicking one opens more views and a small description |
+| Shop | `#shop` | The same pieces with name and price |
+| Product | `#product-<id>` | Six views, size, add to cart, details |
+| Terms | `#terms`, `#privacy` | Draft terms, shipping, returns and privacy on one page |
+| Cart | `#cart` | Quantities and subtotal; the list shows the count |
+| Contact | `#contact` | Email plus a contact form |
 
-Every page has a thin top bar (uvu-style): Shop, Journal, About and Contact on the left, the logo in the middle, Account and Cart on the right; on phones the pages fold behind a Menu button. The footer holds the shop categories, Instagram/Spotify/Terms/Contact, the live New York time (ET) and date, and the turning chrome mark. Type is Inter Tight at 12px in capitals; Doto is kept only for "studios" in the logo.
+The site is white with one small typeface (Kode Mono). The logo (`public/logo.svg`) and list sit top left, the cart top right and the newsletter bottom left. Links are grey capitals in square brackets, black when hovered or current, and the pointer becomes a + over anything clickable. Images start at the 25% line and text at the 50% line. On phones the list sits above the content and the newsletter below it.
+
+While `CLOSED` is `true` in `src/data.js`, visitors get a plain white page with the sign-up, and only the terms open. The owner password (`PREVIEW_HASH`) opens the full site in that browser.
 
 Two studio tools ship as standalone pages in `public/tools/`: the visual direction board and the Radio cover generator.
 
@@ -35,13 +37,15 @@ Two studio tools ship as standalone pages in `public/tools/`: the visual directi
 ```
 index.html          markup for every page (hash-routed)
 src/main.js         entry: styles + app
-src/styles.css      all styles; tokens at the top (Echo paper, near-black ink, cobalt)
-src/app.js          router, shop views, product page, cart, journal, outside links, side column, chrome mark
-src/data.js         catalogue (PRODUCTS), journal POSTS, outside LINKS
+src/styles.css      all styles; tokens at the top
+src/app.js          router, home, work, shop, product, cart, sign-ups, preview password
+src/data.js         catalogue (PRODUCTS), outside LINKS, CLOSED, MAILCHIMP; journal POSTS are kept but not shown
 src/viewer.js       one shared three.js renderer: product models, finishes, snapshots
-src/covers.js       generative journal covers
-src/spectral.js     the frosted reeded-glass artwork renderer
+src/network.js      the home page drawing
+src/spectral.js     drawing helpers used by the viewer
 ```
+
+**Start a new season:** in `src/data.js`, raise `SEASON` and list up to ten product ids in `SEASON_PIECES`. The label updates and the network is redrawn in a new arrangement.
 
 **Add a product:** add an entry to `PRODUCTS` in `src/data.js`. Give it a `build` (`plate`, `band`, `tray`, `dish` or `rod` with sizes) to get a 3D model without writing geometry, or add a bespoke builder to `B` in `src/viewer.js`.
 
@@ -50,6 +54,5 @@ three.js is pinned to `0.128.0`, the version the models and materials were tuned
 ## Not connected yet
 
 - **Checkout.** The cart works and is saved in the browser; checkout shows a message. Next step: Shopify Storefront API or Stripe Checkout.
-- **degattis radio.** Lives on Spotify. Paste the profile or playlist URL into `LINKS.spotify` in `src/data.js` (and the Instagram profile into `LINKS.instagram`); until then those links say "coming soon". Covers can be made with `public/tools/radio-covers.html`.
-- **Newsletter and contact form.** Both validate but send nothing; `hello@degattis.studio` is a placeholder address.
+- **Contact form.** It validates but sends nothing; `hello@degattis.studio` is a placeholder address.
 - **Product photos and specs.** Images are 3D renders; names, prices and specs are concepts.
