@@ -1,4 +1,4 @@
-import { FINISHES, PRODUCTS, product, LINKS, CLOSED as SITE_CLOSED, MAILCHIMP, PREVIEW_HASH } from './data.js';
+import { FINISHES, PRODUCTS, product, LINKS, SHOP_OPEN, CLOSED as SITE_CLOSED, MAILCHIMP, PREVIEW_HASH } from './data.js';
 import { Viewer } from './viewer.js';
 import { createDrawing } from './art/drawing.js';
 import { WEEK } from './art/week.js';
@@ -85,6 +85,7 @@ import { startClock } from './clock.js';
 
   /* ---------- shop ---------- */
   function renderShop(){
+    if (!SHOP_OPEN){ $('shopGrid').innerHTML = '<p>coming soon.</p>'; return; }
     if (!$('shopGrid').children.length) $('shopGrid').innerHTML = PRODUCTS.map(function(p){
       return '<a class="item" href="#product-' + p.id + '"><span class="tile"><img data-id="' + p.id + '" alt=""></span><span>' + esc(p.name) + '</span><span class="soft">' + money(p.price) + '</span></a>'; }).join('');
     fillAll($('shopGrid'), {w:560, h:616, dist:16});
@@ -183,7 +184,7 @@ import { startClock } from './clock.js';
   var PARENT = {product:'shop'};   // which list item a detail page belongs to
   function route(){
     var h = location.hash.slice(1), next = ALIAS[h] || h, arg = null;
-    if (next.indexOf('product-') === 0 && product(next.slice(8))){ arg = next.slice(8); next = 'product'; }
+    if (next.indexOf('product-') === 0 && product(next.slice(8))){ arg = next.slice(8); next = SHOP_OPEN ? 'product' : 'shop'; }
     else if (next.indexOf('shop-') === 0) next = 'shop';
     else if (PAGES.indexOf(next) < 0) next = 'home';
     if (CLOSED && next !== 'terms') next = 'closed';
