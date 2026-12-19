@@ -52,5 +52,5 @@ three.js is pinned to `0.128.0`, the version the models and materials were tuned
 ## Not connected yet
 
 - **Checkout.** The cart works and is saved in the browser; checkout shows a message. Next step: Shopify Storefront API or Stripe Checkout.
-- **Contact form.** It validates but sends nothing; `hello@degattis.studio` is a placeholder address.
+- **Contact form.** It validates but sends nothing; people can email `hello@degattisstudios.com`, which Squarespace forwards to the owner.
 - **Product photos and specs.** Images are 3D renders; names, prices and specs are concepts.
