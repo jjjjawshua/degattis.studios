@@ -14,7 +14,8 @@
 var RAMP = ' .\'`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@', TOP = RAMP.length - 1;   // light to dark
 var GREYS = ['#c4c4c4', '#929292', '#5c5c5c', '#111'];
 
-export function createDrawing(host){
+// opts.drag: false stops people turning it by dragging
+export function createDrawing(host, opts){
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, pre = document.createElement('pre'), scene = null;
   host.append(pre);
   var cols = 0, rows = 0, cw = 1, ch = 1, depth, dark, owner, alive = false, raf = 0, last = 0, time = 8, turn = 0, push = 0, drag = null;
@@ -72,9 +73,12 @@ export function createDrawing(host){
     }
     if (!RM || drag !== null || turn !== before) draw();
   }
+  if (!opts || opts.drag !== false){
+  host.classList.add('drag');
   host.addEventListener('pointerdown', function(e){ drag = e.clientX; push = 0; host.setPointerCapture(e.pointerId); });
   host.addEventListener('pointermove', function(e){ if (drag === null) return; push = (e.clientX - drag)*.008; turn += push; if (scene && !scene.spin) turn = Math.max(-1.3, Math.min(1.3, turn)); drag = e.clientX; });
   ['pointerup', 'pointercancel'].forEach(function(n){ host.addEventListener(n, function(){ drag = null; }); });
+  }
   new ResizeObserver(function(){ if (alive){ layout(); draw(); } }).observe(host);
 
   return {

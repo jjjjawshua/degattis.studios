@@ -77,7 +77,7 @@ import { startClock } from './clock.js';
   });
 
   /* ---------- home: a different drawing each day; and the clock at the bottom right of every page ---------- */
-  var drawing = createDrawing($('art')), asked = (new URLSearchParams(location.search).get('day') || '').toLowerCase();   // ?day=friday shows that day's drawing
+  var drawing = createDrawing($('art'), {drag:false}), asked = (new URLSearchParams(location.search).get('day') || '').toLowerCase();   // ?day=friday shows that day's drawing
   startClock($('clock'), function(today){ drawing.show(WEEK[asked] || WEEK[today]); });
 
   /* ---------- closed page: a padlock turning above the sign-up ---------- */
