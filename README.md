@@ -17,7 +17,7 @@ The build is a plain static site (`base: './'`). It is live at **https://degatti
 
 | Page | Hash | What it does |
 | --- | --- | --- |
-| Home | `#` | A drawing made of characters, a different one each day of the week in New York (`src/art/week.js`); drag to turn it, and add `?day=friday` to the address to see another day. The date and New York time sit at the bottom right of every page (`src/clock.js`) |
+| Home | `#` | A drawing made of characters, a different one each day of the week in New York (`src/art/week.js`); add `?day=friday` to the address to see another day. The date and New York time sit at the bottom right of every page (`src/clock.js`) |
 | Info | `#info` | Who the studio is, Instagram and Spotify |
 | Shop | `#shop` | Every piece with name and price; says "coming soon." while `SHOP_OPEN` is `false` in `src/data.js`, as it is now |
 | Product | `#product-<id>` | Six views, size, add to cart, details; sends visitors back to the shop while it is coming soon |

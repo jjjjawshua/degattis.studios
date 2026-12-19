@@ -51,8 +51,9 @@ input,textarea{text-transform:none}
 
 /* home: a drawing made of characters, as large as the screen allows */
 .home{height:100vh;height:100svh;min-height:420px;padding:var(--pad) var(--right) 44px var(--col)}
-.art{height:100%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.art:active{cursor:grabbing}
+.art{height:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.art.drag{touch-action:pan-y;cursor:grab}
+.art.drag:active{cursor:grabbing}
 .art pre{width:max-content;margin:0;font-family:var(--font);color:#222;text-transform:none;font-variant-ligatures:none;-webkit-text-size-adjust:none;text-size-adjust:none}
 
 /* sign-up and password rows */
